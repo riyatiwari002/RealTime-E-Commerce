@@ -50,51 +50,52 @@ const Home = ({searchText}) => {
     <div>
       <Carousel data-bs-theme="dark" interval={3000} pause={false}>
         <Carousel.Item>
-          <img className="d-block w-100" src={slider1} alt="First slide" />
+          <img className="d-block w-100 h-48 sm:h-64 md:h-80 lg:h-96 object-cover" src={slider1} alt="First slide" />
           <Carousel.Caption>
-            <h5>New Hot Cosmetics</h5>
-            <p>UP TO 50% OFF</p>
+            <h5 className="text-sm sm:text-base md:text-lg lg:text-xl">New Hot Cosmetics</h5>
+            <p className="text-xs sm:text-sm md:text-base">UP TO 50% OFF</p>
           </Carousel.Caption>
         </Carousel.Item>
         <Carousel.Item>
-          <img className="d-block w-100" src={slider2} alt="Second slide" />
+          <img className="d-block w-100 h-48 sm:h-64 md:h-80 lg:h-96 object-cover" src={slider2} alt="Second slide" />
           <Carousel.Caption>
-            <h5>Deals are Here!</h5>
-            <p>UPTO 50% OFF</p>
+            <h5 className="text-sm sm:text-base md:text-lg lg:text-xl">Deals are Here!</h5>
+            <p className="text-xs sm:text-sm md:text-base">UPTO 50% OFF</p>
           </Carousel.Caption>
         </Carousel.Item>
       </Carousel>
-      <div className="mt-10">
+      <div className="mt-6 sm:mt-8 md:mt-10 px-3 sm:px-4 md:px-6">
         {/* Heading */}
-        <h1 className="text-center text-3xl font-bold text-gray-800 tracking-wide">
+        <h1 className="text-center text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 tracking-wide">
           OUR PRODUCTS
         </h1>
 
-        <div className="flex gap-6 mt-10">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6 mt-6 sm:mt-8 md:mt-10">
           {/* LEFT FILTER SECTION */}
-          <div className="w-72 bg-white shadow-xl rounded-2xl p-5 border sticky top-5 h-fit">
-            <h2 className="text-xl font-semibold mb-4 text-gray-800">
+          <div className="w-full lg:w-56 xl:w-64 bg-white shadow-xl rounded-2xl p-3 sm:p-4 border lg:sticky lg:top-20 h-fit">
+            <h2 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-gray-800">
               Filter by Category
             </h2>
 
-            <ul className="space-y-3">
-                <li className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 cursor-pointer">
-                   <input  className="w-4 h-4 accent-blue-600 cursor-pointer" type="checkbox" checked={selectedCategory.catId===""} onChange={()=>setSelectedCategory({name:"",catId:""})} />All Products
+            <ul className="space-y-2 sm:space-y-3">
+                <li className="flex items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 cursor-pointer">
+                   <input  className="w-3 h-3 sm:w-4 sm:h-4 accent-blue-600 cursor-pointer" type="checkbox" checked={selectedCategory.catId===""} onChange={()=>setSelectedCategory({name:"",catId:""})} />
+                   <span className="text-xs sm:text-sm text-gray-700 font-medium">All Products</span>
                 </li>
               {allcategory.map((cat) => (
                 <li
                   key={cat._id}
-                  className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 cursor-pointer"
+                  className="flex items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 cursor-pointer"
                 >
                
                   <input
                     type="checkbox"
-                    className="w-4 h-4 accent-blue-600 cursor-pointer"
+                    className="w-3 h-3 sm:w-4 sm:h-4 accent-blue-600 cursor-pointer"
                     value={cat.name}
                     onChange={inputHandler}
                     checked={selectedCategory.catId === cat._id}
                   />
-                  <span className="text-gray-700 text-sm font-medium">
+                  <span className="text-xs sm:text-sm text-gray-700 font-medium">
                     {cat.name}
                   </span>
                 </li>
@@ -104,7 +105,7 @@ const Home = ({searchText}) => {
 
           {/* RIGHT PRODUCT GRID */}
           <div className="flex-1">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 p-2 sm:p-3">
               <ProductCard categoryId={selectedCategory.catId}  page={page} setPage={setPage}
   setNextPage={setNextPage}
   setTotalPages={setTotalPages}  searchText={searchText}/>
@@ -116,20 +117,20 @@ const Home = ({searchText}) => {
 
         
   <div>
-     <div className="flex justify-center mt-5 mb-10 gap-3 ">
+     <div className="flex justify-center mt-4 sm:mt-5 mb-6 sm:mb-8 md:mb-10 gap-2 sm:gap-3 px-3">
 
   {/* Previous Button */}
   <button
     disabled={page === 1}
     onClick={() => setPage(page - 1)}
-    className={`px-4 py-2 rounded-lg border 
+    className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base rounded-lg border 
     ${page === 1 ? "bg-gray-300 cursor-not-allowed" : "bg-amber-950 text-white"}`}
   >
     Previous
   </button>
 
   {/* Current Page Indicator */}
-  <span className="font-bold text-lg">
+  <span className="font-bold text-sm sm:text-base md:text-lg flex items-center">
     Page {page} of {totalPages}
   </span>
 
@@ -137,7 +138,7 @@ const Home = ({searchText}) => {
   <button
     disabled={!nextPage}
     onClick={() => setPage(nextPage)}
-    className={`px-4 py-2 rounded-lg border 
+    className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base rounded-lg border 
     ${!nextPage ? "bg-gray-300 cursor-not-allowed" : "bg-amber-950 text-white"}`}
   >
     Next

@@ -28,6 +28,7 @@ const Register = async (req, res) => {
     return res.status(500).json({
       status: 500,
       message: error.message,
+      
     });
   }
 };
@@ -58,7 +59,7 @@ const Login = async (req, res) => {
         message: "Incorrect Password",
       });
     }
-
+   
     const token = generateToken(existingUser);
     res.status(200).json({
       status: 200,
@@ -120,6 +121,7 @@ const updateUserInfo = async (req, res) => {
     });
   }
 };
+
 const getLoginUserInfo = async (req, res) => {
   try {
     const userId = req.params.id;

@@ -32,7 +32,7 @@ const addProduct=async(req,res)=>{
 const getAllProducts=async(req,res)=>{
     try {
         const page=parseInt(req.query.page) || 1;
-        const limit=10;
+        const limit=8;
         const totalProducts=await ProductModel.countDocuments();
         const totalPages=Math.ceil(totalProducts/limit);
         const nextPage=page<totalPages?page+1:null;

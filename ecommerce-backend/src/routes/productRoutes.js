@@ -5,7 +5,7 @@ import path from 'path';
 
 
 const upload=multer({storage:multer.diskStorage({
-    destination:function (rew,file,cb){
+    destination:function (req,file,cb){
         cb(null,'./images');
     },
     filename:function (req,file,cb){

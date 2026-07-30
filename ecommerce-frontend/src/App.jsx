@@ -35,7 +35,7 @@ const AppContent = () => {
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
 
-        <Route path='/cart' element={<Cart />} />
+        <Route path='/cart' element={<Cart key={location.pathname} />} />
 
         <Route
           path='/adminpannel'
@@ -55,9 +55,17 @@ const App = () => {
   return (
     <Router>
       <AppContent />
+      
       <ToastContainer autoClose={2000} position='top-center' />
     </Router>
   );
 };
 
+
 export default App;
+
+
+
+
+
+

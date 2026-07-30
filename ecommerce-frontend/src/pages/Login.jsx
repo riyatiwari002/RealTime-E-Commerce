@@ -59,9 +59,6 @@ const Login = () => {
         toast.warn("Wait for admin approval");
       }
 
-      // const rawData=Cookies.get('userInfo');
-      // console.log(JSON.parse(rawData));
-
       setFormData({
         email: "",
         password: "",
@@ -74,7 +71,7 @@ const Login = () => {
     }
   };
   return (
-    <div className="relative min-h-screen flex justify-center items-center">
+    <div className="relative min-h-screen flex justify-center items-center px-3 sm:px-4 md:px-6">
       {/* Background Image */}
       <img
         src={loginbg}
@@ -85,17 +82,17 @@ const Login = () => {
       <div className="absolute  bg-black/30"></div>
 
       {/* Login Box */}
-      <div className="relative z-10 w-full max-w-md bg-white p-10 rounded-2xl">
-        <h2 className="text-4xl font-bold text-gray-800 mb-6 text-center">
+      <div className="relative z-10 w-full max-w-xs sm:max-w-sm md:max-w-md bg-white p-6 sm:p-8 md:p-10 rounded-2xl">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 sm:mb-5 md:mb-6 text-center">
           Welcome Back 👋
         </h2>
-        <p className="text-center text-gray-500 mb-6 text-sm">
+        <p className="text-center text-gray-500 mb-4 sm:mb-5 md:mb-6 text-xs sm:text-sm">
           Login to explore our exclusive beauty products ✨
         </p>
 
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-5 md:space-y-6">
           <div>
-            <label className="block text-gray-700 font-semibold mb-1">
+            <label className="block text-gray-700 font-semibold mb-1 text-xs sm:text-sm md:text-base">
               Email Address
             </label>
             <input
@@ -104,15 +101,15 @@ const Login = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-400 focus:outline-none"
+              className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-400 focus:outline-none"
             />
             {error.email && (
-              <p className="text-red-500 text-sm mt-1">{error.email}</p>
+              <p className="text-red-500 text-xs sm:text-sm mt-1">{error.email}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-gray-700 font-semibold mb-1">
+            <label className="block text-gray-700 font-semibold mb-1 text-xs sm:text-sm md:text-base">
               Password
             </label>
             <input
@@ -121,24 +118,24 @@ const Login = () => {
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter your password"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-400 focus:outline-none"
+              className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base border border-gray-300 rounded-md focus:ring-2 focus:ring-pink-400 focus:outline-none"
             />
             {error.password && (
-              <p className="text-red-500 text-sm mt-1">{error.password}</p>
+              <p className="text-red-500 text-xs sm:text-sm mt-1">{error.password}</p>
             )}
           </div>
 
           <button
             type="submit"
             onClick={login}
-            className="w-full bg-pink-500 text-white font-semibold py-2 rounded-md hover:bg-pink-600 transition-all duration-300"
+            className="w-full bg-pink-500 text-white font-semibold py-1.5 sm:py-2 text-xs sm:text-sm md:text-base rounded-md hover:bg-pink-600 transition-all duration-300"
           >
             Login
           </button>
         </div>
 
-        <p className="text-center text-gray-600 mt-6 text-sm pt-4">
-          Don’t have an account?{" "}
+        <p className="text-center text-gray-600 mt-4 sm:mt-5 md:mt-6 text-xs sm:text-sm pt-3 sm:pt-4">
+          Don't have an account?{" "}
           <Link
             to="/register"
             className="text-pink-600 font-semibold hover:underline"
